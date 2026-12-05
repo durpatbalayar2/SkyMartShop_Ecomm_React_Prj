@@ -5,6 +5,7 @@ import SearchFilter from "../components/SearchFilter";
 import Filters from "../components/Filters";
 import { useState } from "react";
 import { useProductFilter } from "../hooks/productFilter";
+import { SlidersHorizontal, X } from "lucide-react";
 
 function ShopPage() {
   console.log("ShopPage is rendering..");
@@ -37,6 +38,8 @@ function ShopPage() {
     setSearchData,
   } = useProductFilter(data);
 
+  const [showFilters, setShowFilters] = useState(false);
+
   // Error handling
   if (error) {
     return (
@@ -61,8 +64,28 @@ function ShopPage() {
     <div className="flex flex-col gap-4">
       <SearchFilter searchData={setSearchData} />
 
-      <div className="flex justify-between border-t-2 border-gray-600 py-2 gap-5">
-        <div className="w-[25%]">
+      {/* Mobile and Tablet Filter Button */}
+      <div className="lg:hidden flex items-center justify-between">
+        <p className="text-gray-400 text-sm">
+          {filteredProducts.length} products found
+        </p>
+
+        <button
+          onClick={() => setShowFilters(!showFilters)}
+          className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg"
+        >
+          {showFilters ? <X size={18} /> : <SlidersHorizontal size={18} />}
+          {showFilters ? "Close Filters" : "Filters"}
+        </button>
+      </div>
+
+      <div className="flex flex-col lg:flex-row lg:justify-between border-t-2 border-gray-600 py-2 gap-5">
+        {/* Filters */}
+        <div
+          className={`w-full lg:w-[25%] ${
+            showFilters ? "block" : "hidden"
+          } lg:block`}
+        >
           <Filters
             filters={filters}
             updateFilter={updateFilter}
@@ -72,7 +95,8 @@ function ShopPage() {
           />
         </div>
 
-        <div className="w-[75%] h-273 overflow-y-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 content-start">
+        {/* Products */}
+        <div className="w-full lg:w-[75%] h-auto lg:h-273 lg:overflow-y-auto grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 content-start">
           {filteredProducts.length > 0 ? (
             filteredProducts.map((elem) => (
               <ProductsCard key={elem.id} product={elem} />
@@ -84,6 +108,8 @@ function ShopPage() {
           )}
         </div>
       </div>
+
+      
     </div>
   );
 }

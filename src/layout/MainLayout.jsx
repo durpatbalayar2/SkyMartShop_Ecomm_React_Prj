@@ -1,22 +1,20 @@
-import React from 'react'
-import NavBar from '../components/NavBar'
-import { Outlet } from 'react-router'
-import Footer from '../components/Footer'
+import React from "react";
+import NavBar from "../components/NavBar";
+import { Outlet } from "react-router";
+import Footer from "../components/Footer";
 
 function MainLayout() {
   return (
-    <div className='bg-black min-h-screen  text-white'>
+    <div className="w-full min-h-screen overflow-x-hidden bg-black text-white">
+      <NavBar />
 
-      
-      <NavBar/>
-      
-      <div className='p-2 pt-20 '>
-        <Outlet/>
+      <div className="w-full min-w-0 p-2 pt-20">
+        <Outlet />
       </div>
 
-      <Footer/>
+      <Footer />
     </div>
-  )
+  );
 }
 
-export default MainLayout
+export default MainLayout;

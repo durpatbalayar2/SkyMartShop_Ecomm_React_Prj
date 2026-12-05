@@ -51,11 +51,11 @@ function ProductsCard({ product }) {
   };
 
   return (
-    <div className="bg-[#1f1f22] rounded-2xl p-5 border border-gray-800 hover:border-gray-600 transition duration-300">
+    <div className="bg-[#1f1f22] rounded-2xl p-3 sm:p-4 md:p-5 border border-gray-800 hover:border-gray-600 transition duration-300">
       {/* Product Image */}
       <div
         onClick={handleProductDetails}
-        className="bg-[#2b2a2e] rounded-xl h-50 flex items-center justify-center p-5 cursor-pointer"
+        className="bg-[#2b2a2e] rounded-xl h-40 sm:h-44 md:h-48 lg:h-50 flex items-center justify-center p-3 sm:p-4 md:p-5 cursor-pointer"
       >
         <img
           src={product.thumbnail}
@@ -65,17 +65,17 @@ function ProductsCard({ product }) {
       </div>
 
       {/* Product Details */}
-      <div className="mt-6">
+      <div className="mt-4 sm:mt-5 md:mt-6">
         {/* Product Title */}
         <h2
           onClick={handleProductDetails}
-          className="text-lg font-bold text-white truncate cursor-pointer hover:text-purple-400 transition"
+          className="text-base sm:text-lg font-bold text-white truncate cursor-pointer hover:text-purple-400 transition"
         >
           {product.title}
         </h2>
 
         {/* Price */}
-        <h3 className="text-2xl font-bold text-green-400 mt-3">
+        <h3 className="text-xl sm:text-2xl font-bold text-green-400 mt-3">
           ${Number(product.price).toFixed(2)}
         </h3>
 
@@ -87,11 +87,11 @@ function ProductsCard({ product }) {
 
         {/* Quantity Selector */}
         {isAdded && (
-          <div className="flex items-center gap-6 mt-5">
+          <div className="flex items-center gap-4 sm:gap-6 mt-5">
             <button
               onClick={handleDecrease}
               disabled={quantity <= 0}
-              className="bg-[#303034] w-12 h-11 rounded-lg text-white hover:bg-gray-600 disabled:opacity-40"
+              className="bg-[#303034] w-10 h-10 sm:w-12 sm:h-11 rounded-lg text-white hover:bg-gray-600 disabled:opacity-40"
             >
               <Minus className="mx-auto" size={18} />
             </button>
@@ -101,7 +101,7 @@ function ProductsCard({ product }) {
             <button
               onClick={handleIncrease}
               disabled={quantity >= product.stock}
-              className="bg-[#303034] w-12 h-11 rounded-lg text-white hover:bg-gray-600 disabled:opacity-40"
+              className="bg-[#303034] w-10 h-10 sm:w-12 sm:h-11 rounded-lg text-white hover:bg-gray-600 disabled:opacity-40"
             >
               <Plus className="mx-auto" size={18} />
             </button>
@@ -112,7 +112,7 @@ function ProductsCard({ product }) {
         <button
           onClick={handleAddToCart}
           disabled={product.stock <= 0 || isAdded}
-          className={`w-full mt-6 flex items-center justify-center gap-2 text-white font-semibold py-4 rounded-xl transition duration-300 ${
+          className={`w-full mt-5 sm:mt-6 flex items-center justify-center gap-2 text-white font-semibold py-3 sm:py-4 rounded-xl transition duration-300 ${
             isAdded
               ? "bg-green-600 cursor-not-allowed"
               : "bg-purple-600 hover:bg-purple-700"

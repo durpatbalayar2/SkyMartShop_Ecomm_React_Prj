@@ -4,8 +4,10 @@ function SearchFilter({ searchData }) {
   const [inpVal, setInpVal] = useState("");
 
   function handleChange(e) {
-    setInpVal(e.target.value); // update the input
-    searchData(inpVal.trim()); // update the parent
+    const value = e.target.value;
+
+    setInpVal(value);
+    searchData(value.trim());
   }
 
   function handleClear() {
@@ -14,19 +16,19 @@ function SearchFilter({ searchData }) {
   }
 
   return (
-    <div className="flex gap-4 justify-center">
+    <div className="w-full min-w-0 flex justify-center items-center gap-3 px-1">
       <input
         value={inpVal}
         onChange={handleChange}
-        className="w-120 px-2 py-2 text-xl rounded-xl shadow-[0px_0px_10px_1px_#fff]"
+        className="w-full min-w-0 max-w-[30rem] px-2 py-2 text-base sm:text-xl rounded-xl shadow-[0px_0px_10px_1px_#fff]"
         type="text"
-        placeholder="search products..."
+        placeholder="Search products..."
       />
 
       <button
         type="button"
         onClick={handleClear}
-        className="border-0 px-4 py-2 rounded bg-blue-600 cursor-pointer transition-all duration-150 hover:scale-95"
+        className="shrink-0 border-0 px-4 py-2 rounded bg-blue-600 cursor-pointer transition-all duration-150 hover:scale-95"
       >
         Clear
       </button>
