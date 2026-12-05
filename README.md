@@ -30,6 +30,24 @@ A React-based e-commerce application built to practice modern frontend developme
 
 ---
 
+## Screenshots
+
+### Home Page
+![SkyMart Home Page](./screenshoot/home.png)
+
+### Shop Page
+![SkyMart Shop Page](./screenshoot/footer.png)
+
+
+### Shopping Cart
+![Shopping Cart](./screenshoot/cart.png)
+
+### Login Page
+![Login Page](./screenshoot/login.png)
+
+### Register Page
+![Register Page](./screenshoot/register.png)
+
 ## 1. Project Overview
 
 SkyMart is an e-commerce frontend application where users can browse products, search and filter the product list, view individual product details, add products to a shopping cart, and manage cart quantities.
