@@ -10,3 +10,10 @@ export const getProductDataAPI = async () => {
     
   }
 };
+
+
+// Fetch a single product using its ID
+export const getProductByIdAPI = async (id) => {
+  const res = await axiosInstance.get(`/products/${id}`);
+  return res.data;
+};

@@ -1,10 +1,19 @@
+
 import { configureStore } from "@reduxjs/toolkit";
-import counterReducer from "../features/counterSlice";
 
 import authReducer from "../features/authSlice";
+import cartReducer from "../features/cartSlice";
+
 export const store = configureStore({
   reducer: {
-    counter: counterReducer,
     auth: authReducer,
+    cart: cartReducer,
   },
+});
+
+// Save cart to localStorage whenever Redux state changes
+store.subscribe(() => {
+  const cartItems = store.getState().cart.items;
+
+  localStorage.setItem("cartItems", JSON.stringify(cartItems));
 });

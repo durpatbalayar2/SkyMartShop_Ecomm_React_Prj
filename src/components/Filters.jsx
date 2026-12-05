@@ -1,5 +1,4 @@
 import { SlidersHorizontal, RotateCcw } from "lucide-react";
-import { MAX_PRICE } from "../hooks/productFilter";
 
 const categories = [
   "beauty",
@@ -18,7 +17,13 @@ const categories = [
 
 const brands = ["Essence", "Glamour Beauty", "Velvet Touch", "Chic Cosmetics"];
 
-function Filters({ filters, updateFilter, toggleFilter, clearFilters }) {
+function Filters({
+  filters,
+  updateFilter,
+  toggleFilter,
+  clearFilters,
+  maxPrice,
+}) {
   return (
     <div className="bg-[#1f1f22] border border-gray-800 rounded-xl p-5 w-full text-white">
       {/* Header */}
@@ -46,24 +51,21 @@ function Filters({ filters, updateFilter, toggleFilter, clearFilters }) {
           <span>$0</span>
           <span className="text-purple-400 font-semibold">
             ${filters.price}
-            {filters.price === MAX_PRICE && "+"}
           </span>
         </div>
 
         <input
           type="range"
-          min="0"
-          max={MAX_PRICE}
-          step="10"
+          min={0}
+          max={maxPrice}
+          step={10}
           value={filters.price}
           onChange={(e) => updateFilter("price", Number(e.target.value))}
           className="w-full accent-purple-600 cursor-pointer"
         />
 
         <p className="text-xs text-gray-500 mt-2">
-          {filters.price === MAX_PRICE
-            ? "No price limit"
-            : `Maximum price: $${filters.price}`}
+          Maximum price: ${filters.price}
         </p>
       </div>
 

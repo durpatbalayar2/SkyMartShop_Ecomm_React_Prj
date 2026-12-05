@@ -75,7 +75,7 @@ function AboutPage() {
 
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
-                to="/main/products"
+                to="/main/shop"
                 className="flex items-center gap-2 rounded-xl bg-violet-600 px-6 py-3 font-semibold transition hover:bg-violet-700"
               >
                 Explore Products <ArrowRight size={18} />
@@ -246,7 +246,7 @@ function AboutPage() {
           </p>
 
           <Link
-            to="/main/products"
+            to="/main/shop"
             className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3 font-semibold text-violet-700 transition hover:bg-gray-100"
           >
             Shop Now <ArrowRight size={18} />

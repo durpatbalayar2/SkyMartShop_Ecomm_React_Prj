@@ -1,26 +1,32 @@
 import { useState } from "react";
 
-export const MAX_PRICE = 500;
-
-const initialFilters = {
-  price: MAX_PRICE,
-  categories: [],
-  brands: [],
-  rating: "",
-  inStock: false,
-  discount: false,
-};
-
 export const useProductFilter = (products = []) => {
   const [searchData, setSearchData] = useState("");
-  const [filters, setFilters] = useState(initialFilters);
 
-  // for price, rating, inStock, discount
+  const [filters, setFilters] = useState({
+    price: null,
+    categories: [],
+    brands: [],
+    rating: "",
+    inStock: false,
+    discount: false,
+  });
+
+  // Maximum price from original API products
+  const maxPrice = products.length
+    ? Math.ceil(Math.max(...products.map((p) => p.price)) / 100) * 100
+    : 100;
+
+  // If price is null, show all products
+  const selectedPrice = filters.price ?? maxPrice;
+
   const updateFilter = (name, value) => {
-    setFilters((prev) => ({ ...prev, [name]: value }));
+    setFilters((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
-  // for categories and brands (add or remove)
   const toggleFilter = (name, value) => {
     setFilters((prev) => ({
       ...prev,
@@ -30,28 +36,40 @@ export const useProductFilter = (products = []) => {
     }));
   };
 
-  const clearFilters = () => setFilters(initialFilters);
+  const clearFilters = () => {
+    setFilters({
+      price: null,
+      categories: [],
+      brands: [],
+      rating: "",
+      inStock: false,
+      discount: false,
+    });
+    setSearchData("");
+  };
 
-  const { price, categories, brands, rating, inStock, discount } = filters;
-
-  const filteredProducts = products.filter(
-    (product) =>
-      product.title.toLowerCase().includes(searchData.toLowerCase()) &&
-      // slider at the maximum means "no price limit"
-      (price === MAX_PRICE || product.price <= price) &&
-      (categories.length === 0 || categories.includes(product.category)) &&
-      (brands.length === 0 || brands.includes(product.brand)) &&
-      (rating === "" || product.rating >= Number(rating)) &&
-      (!inStock || product.stock > 0) &&
-      (!discount || product.discountPercentage >= 10)
-  );
+  const filteredProducts = products
+    .filter(
+      (product) =>
+        product.title.toLowerCase().includes(searchData.toLowerCase()) &&
+        product.price <= selectedPrice &&
+        (filters.categories.length === 0 ||
+          filters.categories.includes(product.category)) &&
+        (filters.brands.length === 0 ||
+          filters.brands.includes(product.brand)) &&
+        (filters.rating === "" || product.rating >= Number(filters.rating)) &&
+        (!filters.inStock || product.stock > 0) &&
+        (!filters.discount || product.discountPercentage >= 10),
+    )
+    .sort((a, b) => a.price - b.price);
 
   return {
     filteredProducts,
     setSearchData,
-    filters,
+    filters: { ...filters, price: selectedPrice },
     updateFilter,
     toggleFilter,
     clearFilters,
+    maxPrice,
   };
 };

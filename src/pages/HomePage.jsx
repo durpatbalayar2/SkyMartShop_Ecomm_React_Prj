@@ -1,69 +1,37 @@
 
-import React from "react";
 import { Link } from "react-router";
+import {
+  ArrowRight,
+  ShoppingBag,
+  Truck,
+  ShieldCheck,
+  Headphones,
+  Star,
+  Sparkles,
+  Package,
+  Heart,
+} from "lucide-react";
+
+import { useHomeHook } from "../hooks/homeHook";
 
 function HomePage() {
+  const {
+    isPending,
+    error,
+    categories,
+    featuredProducts,
+  } = useHomeHook();
 
-  const categories = [
-    { name: "Electronics", icon: "⌘", items: "120+ Products" },
-    { name: "Fashion", icon: "✧", items: "250+ Products" },
-    { name: "Accessories", icon: "◈", items: "80+ Products" },
-    { name: "Lifestyle", icon: "◇", items: "100+ Products" },
-  ];
-
-  const products = [
-    {
-      id: 1,
-      name: "Premium Headphones",
-      category: "Electronics",
-      price: 2499,
-      oldPrice: 3999,
-      rating: 4.8,
-      image:
-        "https://images.unsplash.com/photo-1505740420928-5e560c06d30b?w=600",
-      badge: "BEST SELLER",
-    },
-    {
-      id: 2,
-      name: "Minimalist Watch",
-      category: "Accessories",
-      price: 3299,
-      oldPrice: 4999,
-      rating: 4.9,
-      image:
-        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",
-      badge: "TRENDING",
-    },
-    {
-      id: 3,
-      name: "Classic Sneakers",
-      category: "Fashion",
-      price: 1899,
-      oldPrice: 2999,
-      rating: 4.7,
-      image:
-        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
-      badge: "POPULAR",
-    },
-    {
-      id: 4,
-      name: "Urban Backpack",
-      category: "Lifestyle",
-      price: 1499,
-      oldPrice: 2499,
-      rating: 4.6,
-      image:
-        "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600",
-      badge: "NEW",
-    },
-  ];
+  // Category icons
+  const categoryIcons = ["⌘", "✧", "◈", "◇"];
 
   return (
     <div className="min-h-screen bg-[#09090f] text-white">
 
-      {/* HERO SECTION */}
+      {/* ================= HERO SECTION ================= */}
       <section className="relative overflow-hidden">
 
+        {/* Background Effects */}
         <div className="absolute -top-32 -left-32 w-96 h-96 bg-violet-600/20 blur-[120px] rounded-full"></div>
         <div className="absolute top-40 right-0 w-96 h-96 bg-purple-600/10 blur-[120px] rounded-full"></div>
 
@@ -93,14 +61,15 @@ function HomePage() {
             <div className="flex flex-wrap gap-4 mt-9">
 
               <Link
-                to="/main/products"
-                className="bg-violet-600 hover:bg-violet-500 px-8 py-4 rounded-xl font-semibold transition shadow-lg shadow-violet-600/20"
+                to="/main/shop"
+                className="flex items-center gap-3 bg-violet-600 hover:bg-violet-500 px-8 py-4 rounded-xl font-semibold transition shadow-lg shadow-violet-600/20"
               >
-                Explore Collection →
+                Explore Collection
+                <ArrowRight size={20} />
               </Link>
 
               <Link
-                to="/main/products"
+                to="/main/shop"
                 className="border border-gray-700 hover:border-violet-500 px-8 py-4 rounded-xl font-semibold transition"
               >
                 View Products
@@ -109,21 +78,27 @@ function HomePage() {
             </div>
 
             {/* Stats */}
-            <div className="flex gap-10 mt-14">
+            <div className="flex flex-wrap gap-10 mt-14">
 
               <div>
-                <h3 className="text-3xl font-bold">10K+</h3>
-                <p className="text-gray-500 text-sm mt-1">Happy Customers</p>
+                <h3 className="text-3xl font-bold">Explore</h3>
+                <p className="text-gray-500 text-sm mt-1">
+                  New Collections
+                </p>
               </div>
 
               <div>
-                <h3 className="text-3xl font-bold">500+</h3>
-                <p className="text-gray-500 text-sm mt-1">Products</p>
+                <h3 className="text-3xl font-bold">Quality</h3>
+                <p className="text-gray-500 text-sm mt-1">
+                  Selected Products
+                </p>
               </div>
 
               <div>
-                <h3 className="text-3xl font-bold">4.9</h3>
-                <p className="text-gray-500 text-sm mt-1">Customer Rating</p>
+                <h3 className="text-3xl font-bold">Easy</h3>
+                <p className="text-gray-500 text-sm mt-1">
+                  Shopping Experience
+                </p>
               </div>
 
             </div>
@@ -165,9 +140,15 @@ function HomePage() {
 
             {/* Floating Badge */}
             <div className="absolute -bottom-6 -left-5 md:-left-10 bg-[#181824] border border-white/10 p-5 rounded-2xl shadow-xl">
-              <p className="text-gray-400 text-xs">Shopping experience</p>
+              <p className="text-gray-400 text-xs">
+                Shopping experience
+              </p>
+
               <h3 className="text-xl font-bold mt-1">
-                Premium <span className="text-violet-400">Quality ✦</span>
+                Premium{" "}
+                <span className="text-violet-400">
+                  Quality ✦
+                </span>
               </h3>
             </div>
 
@@ -177,7 +158,7 @@ function HomePage() {
       </section>
 
 
-      {/* CATEGORIES */}
+      {/* ================= CATEGORIES SECTION ================= */}
       <section className="max-w-7xl mx-auto px-6 py-20">
 
         <div className="flex justify-between items-end mb-10">
@@ -197,7 +178,7 @@ function HomePage() {
           </div>
 
           <Link
-            to="/main/products"
+            to="/main/shop"
             className="hidden sm:block text-violet-400 hover:text-violet-300"
           >
             View All →
@@ -205,41 +186,58 @@ function HomePage() {
 
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+        {isPending ? (
+          <p className="text-gray-400 py-10">
+            Loading categories...
+          </p>
+        ) : error ? (
+          <p className="text-red-400 py-10">
+            Unable to load categories.
+          </p>
+        ) : categories.length > 0 ? (
 
-          {categories.map((category) => (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
 
-            <Link
-              to="/main/products"
-              key={category.name}
-              className="group bg-[#13131d] border border-white/5 hover:border-violet-500/50 rounded-2xl p-7 transition duration-300 hover:-translate-y-2"
-            >
+            {categories.slice(0, 8).map((category, index) => (
 
-              <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-violet-500/10 text-violet-400 text-3xl group-hover:bg-violet-600 group-hover:text-white transition">
-                {category.icon}
-              </div>
+              <Link
+                to="/main/shop"
+                key={category}
+                className="group bg-[#13131d] border border-white/5 hover:border-violet-500/50 rounded-2xl p-7 transition duration-300 hover:-translate-y-2"
+              >
 
-              <h3 className="text-lg font-semibold mt-6">
-                {category.name}
-              </h3>
+                <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-violet-500/10 text-violet-400 text-3xl group-hover:bg-violet-600 group-hover:text-white transition">
+                  {categoryIcons[index % categoryIcons.length]}
+                </div>
 
-              <p className="text-gray-500 text-sm mt-2">
-                {category.items}
-              </p>
+                <h3 className="text-lg font-semibold mt-6 capitalize">
+                  {category.replaceAll("-", " ")}
+                </h3>
 
-              <p className="text-violet-400 text-sm mt-5">
-                Explore →
-              </p>
+                <p className="text-gray-500 text-sm mt-2">
+                  Explore our collection
+                </p>
 
-            </Link>
+                <p className="text-violet-400 text-sm mt-5 flex items-center gap-2">
+                  Explore <ArrowRight size={16} />
+                </p>
 
-          ))}
+              </Link>
 
-        </div>
+            ))}
+
+          </div>
+
+        ) : (
+          <p className="text-gray-400 py-10">
+            No categories available.
+          </p>
+        )}
+
       </section>
 
 
-      {/* FEATURED PRODUCTS */}
+      {/* ================= FEATURED PRODUCTS ================= */}
       <section className="bg-[#0e0e17] border-y border-white/5">
 
         <div className="max-w-7xl mx-auto px-6 py-20">
@@ -261,7 +259,7 @@ function HomePage() {
             </div>
 
             <Link
-              to="/main/products"
+              to="/main/shop"
               className="text-violet-400 hover:text-violet-300"
             >
               View All →
@@ -270,96 +268,129 @@ function HomePage() {
           </div>
 
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {isPending ? (
 
-            {products.map((product) => (
-
-              <div
-                key={product.id}
-                className="group bg-[#171722] border border-white/5 rounded-2xl overflow-hidden hover:border-violet-500/40 transition duration-300"
-              >
-
-                {/* Product Image */}
-                <div className="relative overflow-hidden bg-[#20202b]">
-
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-60 object-cover group-hover:scale-110 transition duration-500"
-                  />
-
-                  <span className="absolute top-4 left-4 bg-violet-600 text-white text-[10px] tracking-wider font-bold px-3 py-2 rounded-lg">
-                    {product.badge}
-                  </span>
-
-                  <button
-                    type="button"
-                    aria-label={`Add ${product.name} to wishlist`}
-                    className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md hover:bg-violet-600 transition text-xl"
-                  >
-                    ♡
-                  </button>
-
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[1, 2, 3, 4].map((item) => (
+                <div
+                  key={item}
+                  className="bg-[#171722] border border-white/5 rounded-2xl p-4 animate-pulse"
+                >
+                  <div className="h-60 bg-[#20202b] rounded-xl"></div>
+                  <div className="h-4 bg-[#20202b] rounded mt-5 w-1/3"></div>
+                  <div className="h-5 bg-[#20202b] rounded mt-3 w-3/4"></div>
+                  <div className="h-6 bg-[#20202b] rounded mt-5 w-1/2"></div>
                 </div>
+              ))}
+            </div>
 
+          ) : error ? (
 
-                {/* Product Details */}
-                <div className="p-5">
+            <div className="text-center py-12">
+              <p className="text-red-400">
+                Failed to load products: {error.message}
+              </p>
+            </div>
 
-                  <p className="text-gray-500 text-xs uppercase tracking-wider">
-                    {product.category}
-                  </p>
+          ) : featuredProducts.length > 0 ? (
 
-                  <h3 className="text-lg font-semibold mt-2 group-hover:text-violet-400 transition">
-                    {product.name}
-                  </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
-                  <div className="flex items-center gap-2 mt-3">
+              {featuredProducts.map((product) => (
 
-                    <span className="text-yellow-400">★</span>
+                <Link
+                  to={`/main/shop/${product.id}`}
+                  key={product.id}
+                  className="group bg-[#171722] border border-white/5 rounded-2xl overflow-hidden hover:border-violet-500/40 transition duration-300"
+                >
 
-                    <span className="text-sm text-gray-300">
-                      {product.rating}
+                  {/* Product Image */}
+                  <div className="relative overflow-hidden bg-[#20202b]">
+
+                    <img
+                      src={product.thumbnail}
+                      alt={product.title}
+                      className="w-full h-60 object-contain p-5 group-hover:scale-110 transition duration-500"
+                    />
+
+                    <span className="absolute top-4 left-4 bg-violet-600 text-white text-[10px] tracking-wider font-bold px-3 py-2 rounded-lg">
+                      FEATURED
                     </span>
 
-                    <span className="text-gray-600 text-xs">
-                      Customer rating
+                    <span className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-black/60 backdrop-blur-md text-white">
+                      <Heart size={19} />
                     </span>
 
                   </div>
 
-                  <div className="flex items-center gap-3 mt-5">
 
-                    <span className="text-xl font-bold text-white">
-                      ₹{product.price.toLocaleString("en-IN")}
-                    </span>
+                  {/* Product Details */}
+                  <div className="p-5">
 
-                    <span className="text-sm text-gray-500 line-through">
-                      ₹{product.oldPrice.toLocaleString("en-IN")}
-                    </span>
+                    <p className="text-gray-500 text-xs uppercase tracking-wider">
+                      {product.category}
+                    </p>
+
+                    <h3 className="text-lg font-semibold mt-2 group-hover:text-violet-400 transition truncate">
+                      {product.title}
+                    </h3>
+
+                    <div className="flex items-center gap-2 mt-3">
+
+                      <Star
+                        size={16}
+                        className="text-yellow-400 fill-yellow-400"
+                      />
+
+                      <span className="text-sm text-gray-300">
+                        {product.rating ?? "N/A"}
+                      </span>
+
+                      <span className="text-gray-600 text-xs">
+                        Customer rating
+                      </span>
+
+                    </div>
+
+                    <div className="flex items-center justify-between mt-5">
+
+                      <span className="text-xl font-bold text-white">
+                        ${Number(product.price).toFixed(2)}
+                      </span>
+
+                      <span className="text-xs text-gray-500">
+                        Stock: {product.stock}
+                      </span>
+
+                    </div>
+
+                    <div className="block text-center mt-5 bg-white/5 border border-white/10 group-hover:bg-violet-600 group-hover:border-violet-600 py-3 rounded-xl text-sm font-semibold transition">
+                      Explore Product →
+                    </div>
 
                   </div>
 
-                  <Link
-                    to="/main/products"
-                    className="block text-center mt-5 bg-white/5 border border-white/10 hover:bg-violet-600 hover:border-violet-600 py-3 rounded-xl text-sm font-semibold transition"
-                  >
-                    Explore Product →
-                  </Link>
+                </Link>
 
-                </div>
+              ))}
 
-              </div>
+            </div>
 
-            ))}
+          ) : (
 
-          </div>
+            <p className="text-center text-gray-400 py-12">
+              No products available.
+            </p>
+
+          )}
 
         </div>
       </section>
 
 
-      {/* PROMOTIONAL BANNER */}
+
+
+      {/* ================= PROMOTIONAL BANNER ================= */}
       <section className="max-w-7xl mx-auto px-6 py-20">
 
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-violet-950 via-[#35166b] to-[#17112c] border border-violet-500/20 p-9 md:p-16">
@@ -374,7 +405,9 @@ function HomePage() {
 
             <h2 className="text-4xl md:text-5xl font-bold mt-5 leading-tight">
               Make Every Purchase
-              <span className="text-violet-300"> Worth It.</span>
+              <span className="text-violet-300">
+                {" "}Worth It.
+              </span>
             </h2>
 
             <p className="text-gray-300 mt-5 leading-7">
@@ -383,10 +416,11 @@ function HomePage() {
             </p>
 
             <Link
-              to="/main/products"
-              className="inline-block bg-white text-violet-950 hover:bg-violet-100 px-8 py-4 rounded-xl font-bold mt-8 transition"
+              to="/main/shop"
+              className="inline-flex items-center gap-2 bg-white text-violet-950 hover:bg-violet-100 px-8 py-4 rounded-xl font-bold mt-8 transition"
             >
-              Start Shopping →
+              Start Shopping
+              <ArrowRight size={19} />
             </Link>
 
           </div>
@@ -396,7 +430,7 @@ function HomePage() {
       </section>
 
 
-      {/* WHY CHOOSE US */}
+      {/* ================= WHY CHOOSE US ================= */}
       <section className="max-w-7xl mx-auto px-6 pb-20">
 
         <div className="text-center mb-12">
@@ -415,19 +449,19 @@ function HomePage() {
 
           {[
             {
-              icon: "🚚",
+              icon: <Truck size={36} />,
               title: "Fast Delivery",
               desc: "Get your favorite products delivered to your doorstep.",
             },
             {
-              icon: "🔒",
+              icon: <ShieldCheck size={36} />,
               title: "Secure Shopping",
               desc: "Enjoy a safe and reliable shopping experience.",
             },
             {
-              icon: "✦",
-              title: "Premium Quality",
-              desc: "Discover carefully selected products for your lifestyle.",
+              icon: <Headphones size={36} />,
+              title: "Customer Support",
+              desc: "We're here to help whenever you need assistance.",
             },
           ].map((item) => (
 
@@ -436,7 +470,9 @@ function HomePage() {
               className="bg-[#13131d] border border-white/5 rounded-2xl p-8 text-center hover:border-violet-500/40 transition"
             >
 
-              <div className="text-4xl">{item.icon}</div>
+              <div className="text-violet-400 flex justify-center">
+                {item.icon}
+              </div>
 
               <h3 className="font-bold text-xl mt-5">
                 {item.title}

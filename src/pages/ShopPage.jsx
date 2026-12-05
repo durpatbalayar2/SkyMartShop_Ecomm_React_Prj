@@ -27,13 +27,14 @@ function ShopPage() {
   // }
 
   let { isPending, error, data } = useProductHook();
-  let {
+  const {
     filteredProducts,
-    setSearchData,
     filters,
     updateFilter,
     toggleFilter,
     clearFilters,
+    maxPrice,
+    setSearchData,
   } = useProductFilter(data);
 
   // Error handling
@@ -67,6 +68,7 @@ function ShopPage() {
             updateFilter={updateFilter}
             toggleFilter={toggleFilter}
             clearFilters={clearFilters}
+            maxPrice={maxPrice}
           />
         </div>
 
