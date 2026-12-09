@@ -24,7 +24,7 @@ function AppRoutes() {
     let loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
     if (!loggedInUser) {
-      toast.error("Unauthorized access");
+      toast.success("Login to Continue ☺️");
       return;
     }
 
